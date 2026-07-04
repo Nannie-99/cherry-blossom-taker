@@ -25,6 +25,12 @@
   100% { transform: scale(1); }
 }
 
+/* Gentle idle bob for sticker buttons (keeps the hard shadow intact) */
+@keyframes stickerBob {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(0, -6px); }
+}
+
 .fade-in {
   animation: fadeIn 0.8s ease-out forwards;
 }
@@ -48,30 +54,137 @@
   right: 0;
   display: flex;
   justify-content: space-between;
-  padding: 1rem 2rem;
-  font-size: 0.9rem;
-  color: #8C7A7A;
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
+  align-items: center;
+  padding: 0.4rem 2rem;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--yellow);
   z-index: 50;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid var(--ink);
+  pointer-events: none; /* 빈 영역은 클릭 통과, 버튼만 아래에서 클릭 허용 */
 }
 
-.footer-left {
-  font-weight: 500;
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  pointer-events: auto; /* 링크는 클릭 가능하게 */
 }
 
-.footer-right {
-  opacity: 0.8;
+.footer-link {
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--ink);
+  background: none;
+  border: none;
+  padding: 0.15rem 0;
+  text-decoration: none;
+  transition: color 0.12s ease, font-weight 0.12s ease;
+}
+.footer-link:hover {
+  color: var(--pink-dark);
+  font-weight: 700;
+}
+
+.footer-dot {
+  opacity: 0.5;
+}
+
+.footer-copy {
+  opacity: 0.85;
+}
+
+/* 랜딩 우측 상단 도움말(?) 버튼 — home-btn과 동일한 스티커 스타일 */
+.global-help-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 60;
+  width: 54px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--yellow);
+  color: var(--ink);
+  border: var(--border-w) solid var(--ink);
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.global-help-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+.global-help-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ── 리뷰 유도 말풍선 (결과 화면) ─────────────────────────── */
+.review-nudge {
+  position: fixed;
+  z-index: 80;
+  transform: translateX(-50%);
+  pointer-events: none; /* 어떤 버튼도 가리지/막지 않도록 */
+  animation: reviewNudge 5s ease forwards;
+}
+
+.review-nudge-bubble {
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.review-nudge-arrow {
+  position: absolute;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes reviewNudge {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  7%   { opacity: 1; transform: translateX(-50%) translateY(0); }
+  12%  { transform: translateX(-50%) translateY(-4px); }
+  17%  { transform: translateX(-50%) translateY(0); }
+  85%  { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(6px); }
 }
 
 @media (max-width: 600px) {
   .global-footer {
     flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.8rem 1rem;
-    font-size: 0.8rem;
+    gap: 0.15rem;
+    padding: 0.35rem 1rem;
+    font-size: 0.72rem;
     text-align: center;
+  }
+  .footer-links {
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .global-help-btn {
+    top: 0.7rem;
+    right: 0.7rem;
+    width: 46px;
+    height: 46px;
+  }
+  .review-nudge-bubble {
+    font-size: 0.82rem;
+    padding: 0.5rem 0.75rem;
   }
 }

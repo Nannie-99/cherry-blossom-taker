@@ -155,7 +155,7 @@ export default function useMatterPhysics(
           const angle = t + (k * 2 * Math.PI) / 5;
           const r     = 55 + Math.sin(t + k) * 15;
           ctx.font    = `${22 + k * 3}px serif`;
-          ctx.globalAlpha = 0.8;
+          ctx.globalAlpha = 1;
           ctx.fillText('💖', px + Math.cos(angle) * r, py - 60 + Math.sin(angle) * r * 0.5);
         }
         ctx.globalAlpha = 1;

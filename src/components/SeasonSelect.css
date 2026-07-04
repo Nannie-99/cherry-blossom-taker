@@ -1,0 +1,237 @@
+.season-screen {
+  background-color: #FFF3D6;
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+  position: relative;
+  min-height: 100vh;
+}
+
+.season-content {
+  padding: 3rem 2rem;
+  text-align: center;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 700px;
+  width: 90%;
+}
+
+.season-title {
+  font-size: 4rem;
+  font-family: 'Black Han Sans', 'Jua', sans-serif;
+  color: var(--ink);
+  font-weight: 400;
+  margin-bottom: 0.3rem;
+  line-height: 1.05;
+  text-shadow: 3px 3px 0 var(--yellow);
+}
+
+.season-subtitle {
+  font-size: 1.4rem;
+  color: var(--ink);
+  font-weight: 400;
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 50px;
+  padding: 0.5rem 1.4rem;
+  box-shadow: var(--shadow-sm);
+  display: inline-block;
+}
+
+.season-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  width: 100%;
+}
+
+.season-card {
+  position: relative;
+  border-radius: var(--radius);
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  border: var(--border-w) solid var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.season-card:hover {
+  transform: translate(-3px, -3px) rotate(0deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.season-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Slight sticker tilt for playfulness */
+.season-card.spring { transform: rotate(-2deg); }
+.season-card.summer { transform: rotate(2deg); }
+.season-card.autumn { transform: rotate(2deg); }
+.season-card.winter { transform: rotate(-2deg); }
+
+/* Spring */
+.season-card.spring {
+  background: var(--pink);
+}
+
+/* Summer */
+.season-card.summer {
+  background: var(--blue);
+}
+
+/* Autumn */
+.season-card.autumn {
+  background: var(--orange);
+}
+
+/* Winter */
+.season-card.winter {
+  background: var(--purple);
+}
+
+.season-emoji {
+  font-size: 3.8rem;
+  line-height: 1;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.25));
+}
+
+.season-name {
+  font-size: 2rem;
+  font-weight: 400;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+}
+
+.season-desc {
+  font-size: 1rem;
+  color: #fff;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+
+/* Disabled overlay for coming-soon seasons */
+.season-card.disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.55);
+  opacity: 0.75;
+}
+.season-card.disabled:hover {
+  transform: rotate(0deg);
+  box-shadow: var(--shadow);
+}
+.season-card.autumn.disabled:hover { transform: rotate(2deg); }
+.season-card.winter.disabled:hover { transform: rotate(-2deg); }
+
+.season-badge {
+  position: absolute;
+  top: 12px;
+  right: -34px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 0.3rem 2.5rem;
+  font-weight: 400;
+  transform: rotate(38deg);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Coming Soon Modal */
+.coming-soon-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(26, 20, 16, 0.35);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.coming-soon-modal {
+  text-align: center;
+  padding: 3rem 2.5rem;
+  max-width: 400px;
+  width: 90%;
+}
+
+.coming-soon-emoji {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.coming-soon-title {
+  font-size: 2rem;
+  font-family: 'Black Han Sans', 'Jua', sans-serif;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+
+.coming-soon-text {
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  white-space: pre-line;
+}
+
+.coming-soon-btn {
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.9rem 2.5rem;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.coming-soon-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+.coming-soon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+@media (max-width: 600px) {
+  .season-title {
+    font-size: 2.8rem;
+  }
+  .season-subtitle {
+    font-size: 1rem;
+    padding: 0.4rem 1rem;
+  }
+  .season-grid {
+    gap: 1rem;
+  }
+  .season-card {
+    padding: 1.8rem 1rem;
+  }
+  .season-emoji {
+    font-size: 2.6rem;
+  }
+  .season-name {
+    font-size: 1.4rem;
+  }
+  .season-desc {
+    font-size: 0.85rem;
+  }
+  .season-content {
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+}

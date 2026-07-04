@@ -9,30 +9,33 @@
  *    2×2 grid: CELL_W=579, CELL_H=834  (AR≈0.69 portrait)
  */
 import { useEffect, useRef, useState } from 'react';
-import { Download, RefreshCcw } from 'lucide-react';
+import { Download, RefreshCcw, Printer, Home } from 'lucide-react';
 import type { FrameConfig } from '../App';
+import { printImage } from '../utils/printImage';
+import { drawFrameMessage, drawFrameDate } from '../utils/frameText';
 import './Result.css';
 
 const MESSAGES = [
-  '오늘 너라는 꽃이\n활짝 피었네!',
-  '너의 웃음이 교실을\n봄으로 채우고 있어.',
-  '오늘 나의 하트가\n누군가에게 봄이 됩니다.',
-  '봄바람 타고 너에게\n전하는 작은 응원!',
-  '지금 흘리는 땀방울이\n나중에 큰 꽃이 될 거야.',
-  '네가 꿈꾸는 모든 순간을\n선생님이 응원할게.',
-  '작은 하트 하나가 세상을\n따뜻하게 만들 수 있어.',
-  '벚꽃처럼 너도 참 예쁘게\n피어날 거야.',
+  '오늘 너라는 꽃이\n활짝 피었네! 🌸',
+  '너의 웃음이 교실을\n봄으로 채우고 있어. 🌷',
+  '오늘 나의 하트가\n누군가에게 봄이 됩니다. 💗',
+  '봄바람 타고 너에게\n전하는 작은 응원! 🍃',
+  '지금 흘리는 땀방울이\n나중에 큰 꽃이 될 거야. 🌱',
+  '네가 꿈꾸는 모든 순간을\n선생님이 응원할게. ✨',
+  '작은 하트 하나가 세상을\n따뜻하게 만들 수 있어. 💖',
+  '벚꽃처럼 너도 참 예쁘게\n피어날 거야. 🌸',
 ];
 
 interface ResultProps {
   images: string[];
   frameConfig: FrameConfig;
   onBack: () => void;
+  onHome: () => void;
   finalImage: string | null;
   setFinalImage: (u: string) => void;
 }
 
-export default function Result({ images, frameConfig, onBack, finalImage, setFinalImage }: ResultProps) {
+export default function Result({ images, frameConfig, onBack, onHome, finalImage, setFinalImage }: ResultProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [loading, setLoading] = useState(true);
   const isA = frameConfig.type === 'A';
@@ -56,6 +59,9 @@ export default function Result({ images, frameConfig, onBack, finalImage, setFin
 
   return (
     <div className="result-screen screen-layout fade-in">
+      <button className="home-btn" onClick={onHome} aria-label="처음 화면으로">
+        <Home size={24} />
+      </button>
       <h2 className="title-text result-title">짠! 벚꽃 네컷 완성 🌸</h2>
       <canvas ref={canvasRef} style={{ display: 'none' }} />
 
@@ -73,6 +79,9 @@ export default function Result({ images, frameConfig, onBack, finalImage, setFin
         </button>
         <button className="btn-primary" onClick={download} disabled={loading}>
           <Download size={18} /> 저장하기
+        </button>
+        <button className="btn-primary btn-print" onClick={() => printImage(finalImage)} disabled={loading}>
+          <Printer size={18} /> 프린트하기
         </button>
       </div>
     </div>
@@ -184,26 +193,19 @@ async function buildFrame(
   ctx.fillStyle = tGrad;
   ctx.fillRect(0, stripY, CANVAS_W, TEXT);
 
-  // Decorative blossoms
+  // Decorative blossom (top-left of the strip)
   ctx.font = '26px serif';
-  ctx.fillText('🌸', PAD + 8, stripY + 36);
-  ctx.fillText('🌸', CANVAS_W - PAD - 36, stripY + 36);
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText('🌸', PAD + 8, stripY + 34);
 
-  // Message text
-  ctx.fillStyle    = '#5C2D40';
-  ctx.textAlign    = 'center';
-  ctx.textBaseline = 'middle';
+  // Message: vertical frame (A) = 2 lines, horizontal frame (B) = 1 line
+  const rawLines = msg.split('\n').map((l) => l.trim());
+  const lines = isA ? rawLines : [rawLines.join(' ')];
+  drawFrameMessage(ctx, lines, CANVAS_W, stripY, TEXT, isA, PAD, '#FFFFFF');
 
-  const lines  = msg.split('\n');
-  const fSize  = isA ? 28 : 36;
-  const lineH  = fSize * 1.5;
-  const totalH = lines.length * lineH;
-  const startY = stripY + (TEXT - totalH) / 2 + lineH / 2;
-
-  ctx.font = `700 ${fSize}px "Jua", "Apple SD Gothic Neo", sans-serif`;
-  lines.forEach((line, i) => {
-    ctx.fillText(line.trim(), CANVAS_W / 2, startY + i * lineH);
-  });
+  // Capture date (bottom-right, small)
+  drawFrameDate(ctx, CANVAS_W, CANVAS_H, isA);
 
   return canvas.toDataURL('image/png', 0.95);
 }

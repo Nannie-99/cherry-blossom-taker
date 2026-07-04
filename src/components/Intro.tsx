@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
-import { Camera, HelpCircle, X } from 'lucide-react';
+import { Camera, HelpCircle, X, ArrowLeft } from 'lucide-react';
 import './Intro.css';
 
 interface IntroProps {
   onNext: () => void;
+  onBack?: () => void;
 }
 
-const Intro = ({ onNext }: IntroProps) => {
+const Intro = ({ onNext, onBack }: IntroProps) => {
   const [showHelp, setShowHelp] = useState(false);
   const [introPetals, setIntroPetals] = useState<any[]>([]);
 
@@ -34,6 +35,12 @@ const Intro = ({ onNext }: IntroProps) => {
       </div>
 
       <div className="intro-content glass-panel fade-in">
+        {onBack && (
+          <button className="intro-back-btn" onClick={onBack}>
+            <ArrowLeft size={20} />
+            계절 선택
+          </button>
+        )}
         <div className="title-group">
           <h1 className="main-title">벚꽃 네컷</h1>
           <h2 className="sub-title">우리 교실엔 벌써 봄이 왔어요!</h2>
@@ -74,7 +81,7 @@ const Intro = ({ onNext }: IntroProps) => {
                 <ul className="gesture-list">
                   <li>✌️ <strong>(V 제스처)</strong> : 머리 위에 예쁜 화환이 나타나요.</li>
                   <li>🫶 <strong>(머리 위 손하트)</strong> : 머리 위에서 하트가 뿅 나타나요.</li>
-                  <li>🤗 <strong>(손 꽃받침)</strong> : 머리 주변에 나비가 찾아와 날개짓해요.</li>
+                  <li>👐 <strong>(손 꽃받침)</strong> : 머리 주변에 나비가 찾아와 날개짓해요.</li>
                   <li>🫴 <strong>(벚꽃 잡기)</strong> : 손바닥을 펴서 떨어지는 벚꽃을 받아보세요.</li>
                 </ul>
               </section>

@@ -1,14 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@400;600;700&family=Outfit:wght@800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&family=Gaegu:wght@700&display=swap');
 
 :root {
-  --primary: #FFB7B2; /* Pastel Pink */
-  --primary-light: #FFDAC1; /* Light Peach */
-  --primary-dark: #FF9AA2; /* Darker Pink */
-  --background: #FFFDF9; /* Soft Warm White */
-  --text-main: #5C4d4d; /* Soft Brown */
-  --text-muted: #9E8C8C;
-  --accent: #E2F0CB; /* Light Green */
-  --shadow: rgba(255, 183, 178, 0.4);
+  /* ── Vivid Sticker-Pop Palette ── */
+  --pink: #FF3D7F;
+  --pink-dark: #E82468;
+  --blue: #2AB7FF;
+  --blue-dark: #0E8FE0;
+  --yellow: #FFCE2E;
+  --green: #43C86C;
+  --red: #FF5A5A;
+  --orange: #FF8A2B;
+  --purple: #9D6BFF;
+  --navy: #17173F;
+
+  /* Semantic aliases (kept for backward compatibility) */
+  --primary: var(--pink);
+  --primary-light: #FFC2D8;
+  --primary-dark: var(--pink-dark);
+  --background: #FFF3D6;      /* warm pop cream */
+  --text-main: #1A1410;       /* near-black ink */
+  --text-muted: #7A6A5C;
+  --accent: var(--yellow);
+
+  /* ── Neo-Brutalism tokens ── */
+  --ink: #1A1410;
+  --border-w: 3px;
+  --radius: 20px;
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-lg: 8px 8px 0 var(--ink);
 }
 
 * {
@@ -19,7 +39,7 @@
 }
 
 body {
-  font-family: 'Jua', 'Nunito', sans-serif;
+  font-family: 'Jua', 'Apple SD Gothic Neo', sans-serif;
   background-color: var(--background);
   color: var(--text-main);
   overflow-x: hidden;
@@ -37,52 +57,110 @@ button {
   touch-action: manipulation; /* better for mobile buttons */
 }
 
+/* ── Brutalist Card (formerly glass-panel) ────────────────────────────────
+   Kept the same class name so every screen picks up the new look. */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 24px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  background: #FFFFFF;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
+/* ── Big chunky display title ── */
 .title-text {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--primary-dark);
-  text-shadow: 2px 2px 0px #fff, 4px 4px 8px rgba(255, 154, 162, 0.3);
-  letter-spacing: 1px;
+  font-family: 'Black Han Sans', 'Jua', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+  line-height: 1.15;
 }
 
 @media (max-width: 600px) {
   .title-text {
-    font-size: 1.8rem;
+    font-size: 1.9rem;
   }
   .screen-layout {
     padding: 1rem 1rem 4rem !important; /* Global mobile padding */
   }
 }
 
+/* ── Primary sticker button ── */
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  background: var(--primary);
   color: white;
-  padding: 1rem 2.5rem;
+  padding: 1rem 2.4rem;
+  border: var(--border-w) solid var(--ink);
   border-radius: 50px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  box-shadow: 0 8px 20px var(--shadow);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  font-size: 1.3rem;
+  font-weight: 400;
+  box-shadow: var(--shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.18);
+}
+
+.btn-primary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ── Secondary sticker button (white base) ── */
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--ink);
+  padding: 1rem 2rem;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 400;
+  box-shadow: var(--shadow);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
 }
 
-.btn-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 12px 25px rgba(255, 154, 162, 0.5);
+.btn-secondary:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
 }
 
-.btn-primary:active {
-  transform: translateY(1px);
+.btn-secondary:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ── Small "back" sticker button (used across screens) ── */
+.back-btn {
+  background: #FFFFFF;
+  color: var(--ink);
+  padding: 0.7rem 1.4rem;
+  border: var(--border-w) solid var(--ink);
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.back-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+
+.back-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
 }

@@ -1,0 +1,195 @@
+.summer-intro-screen {
+  position: relative;
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.summer-intro-screen.ocean { background-color: #CFEEFF; }
+.summer-intro-screen.watermelon { background-color: #FFDCE4; }
+.summer-intro-screen.firefly {
+  background-color: #17173F;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+}
+.summer-intro-screen.waterballoon { background-color: #DCEBFF; }
+
+.summer-intro-content {
+  padding: 4.8rem 2.2rem 3rem;
+  text-align: center;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  max-width: 600px;
+  width: 90%;
+  position: relative;
+}
+
+/* Firefly keeps a white card but pops with a yellow offset shadow */
+.summer-intro-screen.firefly .summer-intro-content {
+  box-shadow: 7px 7px 0 var(--yellow);
+}
+
+.summer-intro-back-btn {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+  background: #fff;
+  border: 3px solid var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  cursor: pointer;
+}
+.summer-intro-back-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+.summer-intro-back-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.summer-intro-title {
+  font-size: 3.4rem;
+  font-family: 'Black Han Sans', 'Jua', sans-serif;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+  line-height: 1.05;
+}
+.summer-intro-title.ocean { color: var(--blue-dark); text-shadow: 3px 3px 0 var(--ink); }
+.summer-intro-title.watermelon { color: var(--red); text-shadow: 3px 3px 0 var(--ink); }
+.summer-intro-title.firefly { color: var(--navy); text-shadow: 3px 3px 0 var(--yellow); }
+.summer-intro-title.waterballoon { color: #4266E0; text-shadow: 3px 3px 0 var(--ink); }
+
+.summer-intro-subtitle {
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-main);
+}
+
+.summer-intro-gestures {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+  width: 100%;
+}
+
+.summer-gesture-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 1rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #FFF3D6;
+  box-shadow: var(--shadow-sm);
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+/* 하단 안내 칩 (예: 어두운 곳에서 찍으면 더 예뻐요) */
+.summer-intro-notice {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 50px;
+  background: #FFF3D6;
+  box-shadow: var(--shadow-sm);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.summer-intro-notice.firefly {
+  background: #2A2350;
+  border-color: var(--yellow);
+  color: #FFE9A8;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
+}
+
+.summer-start-btn {
+  padding: 1.2rem 3rem;
+  font-size: 1.4rem;
+  animation: stickerBob 2.4s infinite ease-in-out;
+}
+.summer-start-btn:hover {
+  animation-play-state: paused;
+}
+.summer-start-btn.ocean { background: var(--blue); }
+.summer-start-btn.watermelon { background: var(--red); }
+.summer-start-btn.firefly {
+  background: var(--yellow);
+  color: var(--ink);
+  text-shadow: none;
+}
+.summer-start-btn.waterballoon { background: #6E8BFF; }
+
+.summer-particles-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.summer-particle {
+  position: absolute;
+  top: -10%;
+  font-size: 1.7rem;
+  opacity: 0.7;
+  animation-name: summerFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes summerFall {
+  0% { transform: translateY(-10vh) rotate(0deg) translateX(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(360deg) translateX(80px); opacity: 0; }
+}
+
+/* Firefly float (up instead of down) */
+.summer-intro-screen.firefly .summer-particle {
+  animation-name: fireflyFloat;
+}
+@keyframes fireflyFloat {
+  0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+  10% { opacity: 0.9; }
+  50% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .summer-intro-title {
+    font-size: 2.4rem;
+  }
+  .summer-intro-subtitle {
+    font-size: 1.1rem;
+  }
+  .summer-intro-content {
+    padding: 4rem 1.2rem 2rem;
+    gap: 1.3rem;
+  }
+  .summer-start-btn {
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    width: 100%;
+  }
+}

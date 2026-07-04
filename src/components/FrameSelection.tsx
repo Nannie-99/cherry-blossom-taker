@@ -18,7 +18,7 @@ const FrameSelection = ({ onSelect, onBack }: FrameSelectionProps) => {
           className="frame-card glass-panel"
           onClick={() => onSelect({ type: 'A', cols: 1, rows: 4, totalShots: 4 })}
         >
-          <div className="frame-icon"><Monitor size={48} color="#FF9AA2" /></div>
+          <div className="frame-icon"><Monitor size={48} color="#1A1410" /></div>
           <h3>세로네컷 A형</h3>
           <p>데스크톱 · 2×6인치 출력<br />세로로 4컷이 쌓이는 클래식 스타일</p>
           <div className="frame-preview frame-a">
@@ -32,7 +32,7 @@ const FrameSelection = ({ onSelect, onBack }: FrameSelectionProps) => {
           className="frame-card glass-panel"
           onClick={() => onSelect({ type: 'B', cols: 2, rows: 2, totalShots: 4 })}
         >
-          <div className="frame-icon"><Smartphone size={48} color="#FF9AA2" /></div>
+          <div className="frame-icon"><Smartphone size={48} color="#1A1410" /></div>
           <h3>가로네컷 B형</h3>
           <p>모바일 · 4×6인치 출력<br />2×2 그리드로 배치되는 귀여운 스타일</p>
           <div className="frame-preview frame-b">

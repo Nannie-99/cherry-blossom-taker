@@ -208,7 +208,7 @@ export default function CameraCapture({ frameConfig, onComplete, onBack }: Camer
     const shots: string[] = [];
 
     const captureOne = (doneCallback: () => void) => {
-      let c = 5;
+      let c = 8;
       setCountdown(c);
       const iv = setInterval(() => {
         c -= 1;
@@ -239,7 +239,7 @@ export default function CameraCapture({ frameConfig, onComplete, onBack }: Camer
   }, [isCapturing, onComplete, frameConfig.totalShots]);
 
   return (
-    <div className="cam-screen">
+    <div className={`cam-screen ${isA ? 'cam-a' : 'cam-b'}`}>
       {/* Hidden video element — feeds canvas draw loop */}
       {/* Safety: position: absolute hides but lets browser/AI process the video buffer */}
       <video 
@@ -279,7 +279,7 @@ export default function CameraCapture({ frameConfig, onComplete, onBack }: Camer
           <div className="gesture-guide">
             <div className="gesture-item">✌️ 화환</div>
             <div className="gesture-item">🫶 하트</div>
-            <div className="gesture-item">🤗 나비</div>
+            <div className="gesture-item">👐 나비</div>
             <div className="gesture-item">🫴 벚꽃 잡기</div>
           </div>
         )}
@@ -302,7 +302,7 @@ export default function CameraCapture({ frameConfig, onComplete, onBack }: Camer
           onClick={shoot}
           disabled={!isModelReady || isCapturing}
         >
-          📸 {isCapturing ? '촬영 중...' : '셔터'}
+          📸 {isCapturing ? '촬영 중...' : '촬영'}
         </button>
       </div>
 

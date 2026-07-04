@@ -1,0 +1,110 @@
+/* 여름 카메라 제스처 칩: 가로 한 줄로 배치 */
+.cam-screen[class*='summer-cam-'] .gesture-guide {
+  flex-wrap: nowrap;
+  max-width: 98%;
+}
+.cam-screen[class*='summer-cam-'] .gesture-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* ── Summer Camera backgrounds ────────────────── */
+.summer-cam-ocean {
+  background: #0A2E3F !important;
+}
+.summer-cam-watermelon {
+  background: #2D0A0A !important;
+}
+.summer-cam-firefly {
+  background: #080818 !important;
+}
+.summer-cam-waterballoon {
+  background: #0A1E30 !important;
+}
+
+/* Summer cam header shot-counter accent colors */
+.summer-cam-ocean .shot-counter { background: var(--blue); }
+.summer-cam-watermelon .shot-counter { background: var(--red); }
+.summer-cam-firefly .shot-counter { background: var(--yellow); color: var(--ink); }
+.summer-cam-waterballoon .shot-counter { background: #6E8BFF; }
+
+/* Stage wrapper hard shadow per theme */
+.summer-cam-ocean .stage-wrapper {
+  box-shadow: 8px 8px 0 var(--blue);
+}
+.summer-cam-watermelon .stage-wrapper {
+  box-shadow: 8px 8px 0 var(--red);
+}
+.summer-cam-firefly .stage-wrapper {
+  box-shadow: 8px 8px 0 var(--yellow);
+}
+.summer-cam-waterballoon .stage-wrapper {
+  box-shadow: 8px 8px 0 #6E8BFF;
+}
+
+/* Summer shoot button colors */
+.summer-cam-ocean .shoot-btn:not(.disabled) {
+  background: var(--blue);
+}
+.summer-cam-watermelon .shoot-btn:not(.disabled) {
+  background: var(--red);
+}
+.summer-cam-firefly .shoot-btn:not(.disabled) {
+  background: var(--yellow);
+  color: var(--ink);
+  text-shadow: none;
+}
+.summer-cam-waterballoon .shoot-btn:not(.disabled) {
+  background: #6E8BFF;
+}
+
+/* ── Summer Result backgrounds ────────────────── */
+.summer-result-ocean {
+  background-color: #CFEEFF !important;
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+.summer-result-watermelon {
+  background-color: #FFDCE4 !important;
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+.summer-result-firefly {
+  background-color: #17173F !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+.summer-result-waterballoon {
+  background-color: #DCEBFF !important;
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+/* Result title colors per theme */
+.summer-result-ocean .result-title {
+  color: var(--blue-dark) !important;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+.summer-result-watermelon .result-title {
+  color: var(--red) !important;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+.summer-result-waterballoon .result-title {
+  color: #4266E0 !important;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+.summer-result-firefly .result-title {
+  color: var(--yellow) !important;
+  text-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Firefly result: keep the photo frame popping on the dark background */
+.summer-result-firefly .preview-wrap {
+  box-shadow: 8px 8px 0 var(--yellow);
+}
+.summer-result-firefly .home-btn {
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+.summer-result-firefly .home-btn:hover {
+  box-shadow: 5px 5px 0 var(--yellow);
+}
