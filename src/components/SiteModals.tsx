@@ -45,7 +45,7 @@ function AboutModal({ onClose }: { onClose: () => void }) {
         </p>
 
         <div className="sm-steps">
-          <div className="sm-step"><span className="sm-step-no">1</span> 계절 고르기 (봄 · 여름…)</div>
+          <div className="sm-step"><span className="sm-step-no">1</span> 계절 고르기 (봄 · 여름 · 가을 · 겨울)</div>
           <div className="sm-step"><span className="sm-step-no">2</span> 테마 · 프레임 선택</div>
           <div className="sm-step"><span className="sm-step-no">3</span> 카메라 허용 후 손동작으로 촬영</div>
           <div className="sm-step"><span className="sm-step-no">4</span> 사진 저장 · 프린트하기</div>

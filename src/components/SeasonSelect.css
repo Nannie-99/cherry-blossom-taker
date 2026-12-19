@@ -1,41 +1,47 @@
-.season-screen {
+/* 화면(창) 높이·너비가 줄면 제목·카드도 함께 줄어들어 푸터에 가리지 않게
+   크기를 vh·vw 비율로 잡고, 최대값은 원래 크기로 제한한다. */
+.screen-layout.season-screen {
   background-color: #FFF3D6;
   background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
   background-size: 24px 24px;
   position: relative;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(0.5rem, 2.5vh, 2rem) 1rem calc(2.4rem + 1.5vh);
 }
 
 .season-content {
-  padding: 3rem 2rem;
+  padding: 0;
   text-align: center;
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.5rem;
-  max-width: 700px;
+  gap: clamp(0.6rem, 4vh, 2.5rem);
+  max-width: min(700px, 110vh);
   width: 90%;
+  max-height: 100%;
 }
 
 .season-title {
-  font-size: 4rem;
+  font-size: clamp(1.6rem, min(9vh, 11vw), 4rem);
   font-family: 'Black Han Sans', 'Jua', sans-serif;
   color: var(--ink);
   font-weight: 400;
-  margin-bottom: 0.3rem;
+  margin-bottom: clamp(0.1rem, 0.8vh, 0.3rem);
   line-height: 1.05;
   text-shadow: 3px 3px 0 var(--yellow);
 }
 
 .season-subtitle {
-  font-size: 1.4rem;
+  font-size: clamp(0.8rem, min(3vh, 4vw), 1.4rem);
   color: var(--ink);
   font-weight: 400;
   background: #fff;
   border: 3px solid var(--ink);
   border-radius: 50px;
-  padding: 0.5rem 1.4rem;
+  padding: clamp(0.2rem, 1vh, 0.5rem) clamp(0.8rem, 2.5vw, 1.4rem);
   box-shadow: var(--shadow-sm);
   display: inline-block;
 }
@@ -43,18 +49,19 @@
 .season-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.6rem;
+  gap: clamp(0.6rem, 3vh, 1.6rem);
   width: 100%;
 }
 
 .season-card {
   position: relative;
   border-radius: var(--radius);
-  padding: 2.5rem 1.5rem;
+  padding: clamp(0.6rem, 4.5vh, 2.5rem) clamp(0.6rem, 2vw, 1.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.8rem;
+  justify-content: center;
+  gap: clamp(0.2rem, 1.4vh, 0.8rem);
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   border: var(--border-w) solid var(--ink);
@@ -99,22 +106,23 @@
 }
 
 .season-emoji {
-  font-size: 3.8rem;
+  font-size: clamp(1.4rem, min(7.5vh, 9vw), 3.8rem);
   line-height: 1;
   filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.25));
 }
 
 .season-name {
-  font-size: 2rem;
+  font-size: clamp(1rem, min(4.5vh, 5.5vw), 2rem);
+  line-height: 1.15;
   font-weight: 400;
   color: #fff;
   text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
 }
 
 .season-desc {
-  font-size: 1rem;
+  font-size: clamp(0.7rem, min(2.4vh, 2.8vw), 1rem);
   color: #fff;
-  line-height: 1.4;
+  line-height: 1.35;
   opacity: 0.95;
 }
 
@@ -207,31 +215,101 @@
   box-shadow: 2px 2px 0 var(--ink);
 }
 
+/* ── 겨울 시즌 랜딩 (site.ts의 WINTER_LANDING_UNTIL 전까지만 winter-event 클래스가 붙음) ── */
+.screen-layout.season-screen.winter-event {
+  background-color: #B3202A;
+  background-image: url('../assets/Frame/landing/P2-landscape.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.winter-event .season-title {
+  color: #FFF4D6;
+  -webkit-text-stroke: 1.5px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 3px 3px 0 #E8B53A, 5px 5px 0 var(--ink);
+}
+
+.winter-event .season-subtitle {
+  background: #FFF4D6;
+  box-shadow: 3px 3px 0 #E8B53A, 5px 5px 0 var(--ink);
+}
+
+.winter-event .season-card {
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+/* 겨울 버튼: 은은하게 빛이 숨쉬고, 3초마다 빛줄기가 스윽 지나감 */
+.winter-event .season-card.winter {
+  animation: winterGlow 2.4s ease-in-out infinite;
+}
+.winter-event .season-card.winter::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 45%;
+  height: 120%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  animation: winterSweep 3s ease-in-out infinite;
+  pointer-events: none;
+}
+.winter-event .season-card.winter :is(.season-emoji, .season-name, .season-desc) { position: relative; z-index: 1; }
+
+@keyframes winterGlow {
+  0%, 100% { box-shadow: 6px 6px 0 var(--ink), 0 0 0 0 rgba(255, 236, 170, 0); }
+  50% { box-shadow: 6px 6px 0 var(--ink), 0 0 26px 8px rgba(255, 236, 170, 0.85); }
+}
+@keyframes winterSweep {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  45%, 100% { transform: translateX(330%) skewX(-18deg); }
+}
+
+/* 배경에 살포시 내리는 눈 */
+.landing-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.landing-flake {
+  position: absolute;
+  top: -2rem;
+  color: #FFFFFF;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation-name: landingSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+@keyframes landingSnowFall {
+  0% { transform: translate(0, -2rem) rotate(0deg); }
+  50% { transform: translate(var(--sway, 30px), 55vh) rotate(180deg); }
+  100% { transform: translate(0, 110vh) rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-flake,
+  .winter-event .season-card.winter,
+  .winter-event .season-card.winter::after { animation: none; }
+}
+
+/* 휴대폰: 전역 모바일 여백(아래 4rem) 대신 한 줄 푸터 높이만큼만 비운다 */
 @media (max-width: 600px) {
-  .season-title {
-    font-size: 2.8rem;
+  .screen-layout.season-screen {
+    padding: clamp(0.5rem, 2vh, 1rem) 0.8rem calc(2.2rem + 1vh) !important;
   }
-  .season-subtitle {
-    font-size: 1rem;
-    padding: 0.4rem 1rem;
-  }
-  .season-grid {
-    gap: 1rem;
-  }
-  .season-card {
-    padding: 1.8rem 1rem;
-  }
-  .season-emoji {
-    font-size: 2.6rem;
-  }
-  .season-name {
-    font-size: 1.4rem;
-  }
-  .season-desc {
-    font-size: 0.85rem;
-  }
-  .season-content {
-    padding: 2rem 1rem;
-    gap: 2rem;
-  }
+  .season-content { width: 100%; }
+}
+
+/* 가로로 넓고 세로로 낮은 화면(가로로 든 휴대폰 등): 카드 4개를 한 줄로 */
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  .season-content { max-width: 960px; }
+  .season-grid { grid-template-columns: repeat(4, 1fr); }
+  .season-emoji { font-size: clamp(1.4rem, 9vh, 3rem); }
+  .season-name { font-size: clamp(1rem, 6vh, 1.8rem); }
+  .season-desc { font-size: clamp(0.7rem, 3.2vh, 0.95rem); }
 }

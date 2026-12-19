@@ -5,29 +5,39 @@
   position: relative;
 }
 
+/* 창 크기에 맞춰 제목·버튼이 줄어들고, 그래도 넘치면 카드 안에서만 스크롤 (푸터에 가리지 않게) */
+.screen-layout.intro-screen {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(0.5rem, 2vh, 2rem) 1rem calc(2.4rem + 1vh);
+}
+
 .intro-content {
-  padding: 3.5rem 3rem;
+  padding: clamp(3.4rem, 9vh, 3.8rem) clamp(1rem, 4vw, 3rem) clamp(1rem, 4.5vh, 3.5rem);
   text-align: center;
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
+  gap: clamp(0.6rem, 3vh, 2rem);
   max-width: 600px;
   width: 90%;
+  max-height: 100%;
+  overflow-y: auto;
   position: relative;
 }
 
 .intro-back-btn {
   position: absolute;
-  top: 1.2rem;
-  left: 1.2rem;
+  top: clamp(0.6rem, 2vh, 1.2rem);
+  left: clamp(0.6rem, 2vh, 1.2rem);
   display: flex;
   align-items: center;
   gap: 0.4rem;
   color: var(--ink);
-  font-size: 0.95rem;
-  padding: 0.5rem 1rem;
+  font-size: clamp(0.8rem, 2vh, 0.95rem);
+  padding: clamp(0.3rem, 1vh, 0.5rem) 1rem;
   border-radius: 50px;
   background: #fff;
   border: 3px solid var(--ink);
@@ -45,21 +55,21 @@
 }
 
 .title-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.2rem, 2vh, 1.5rem);
 }
 
 .main-title {
-  font-size: 5rem;
+  font-size: clamp(2rem, min(10vh, 13vw), 5rem);
   font-family: 'Black Han Sans', 'Jua', sans-serif;
   color: var(--pink);
-  margin-bottom: 0.5rem;
+  margin-bottom: clamp(0.2rem, 1vh, 0.5rem);
   text-shadow: 4px 4px 0 var(--ink);
   font-weight: 400;
   line-height: 1.05;
 }
 
 .sub-title {
-  font-size: 1.6rem;
+  font-size: clamp(0.95rem, min(3.2vh, 4.5vw), 1.6rem);
   color: var(--ink);
   font-weight: 400;
   line-height: 1.4;
@@ -68,13 +78,14 @@
 .button-group {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: clamp(0.6rem, 2.2vh, 1.5rem);
   align-items: center;
 }
 
 .start-btn {
-  padding: 1.2rem 3rem;
-  font-size: 1.6rem;
+  min-height: 48px;
+  padding: clamp(0.5rem, 2vh, 1.2rem) clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(1.05rem, 3vh, 1.6rem);
   animation: stickerBob 2.4s infinite ease-in-out;
 }
 .start-btn:hover {
@@ -84,8 +95,9 @@
 .help-btn {
   background: var(--yellow);
   color: var(--ink);
-  padding: 0.85rem 2.5rem;
-  font-size: 1.1rem;
+  min-height: 44px;
+  padding: clamp(0.4rem, 1.4vh, 0.85rem) 2.5rem;
+  font-size: clamp(0.9rem, 2.2vh, 1.1rem);
   border: 3px solid var(--ink);
   display: flex;
   align-items: center;
@@ -231,20 +243,13 @@
 }
 
 @media (max-width: 600px) {
-  .main-title {
-    font-size: 3.2rem;
-  }
-  .sub-title {
-    font-size: 1.2rem;
+  .screen-layout.intro-screen {
+    padding: clamp(0.5rem, 2vh, 1rem) 0.6rem calc(2.2rem + 1vh) !important;
   }
   .intro-content {
-    padding: 2rem 1.2rem;
-    gap: 1.5rem;
-    width: 95%;
+    width: 100%;
   }
   .start-btn {
-    padding: 1rem 2rem;
-    font-size: 1.3rem;
     width: 100%;
   }
 }

@@ -12,18 +12,30 @@
 }
 .summer-intro-screen.waterballoon { background-color: #DCEBFF; }
 
+/* 창이 작아지면 카드 안 글자·버튼이 함께 줄어들고, 그래도 넘치면 카드 안에서만 스크롤
+   → '사진 찍으러 가기' 버튼이 푸터에 가리지 않는다. */
+.screen-layout.summer-intro-screen {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(0.5rem, 2vh, 2rem) 1rem calc(2.4rem + 1vh);
+}
+
 .summer-intro-content {
-  padding: 4.8rem 2.2rem 3rem;
+  padding: clamp(3.4rem, 9vh, 4.8rem) clamp(1rem, 3vw, 2.2rem) clamp(1rem, 3.5vh, 3rem);
   text-align: center;
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.6rem;
+  gap: clamp(0.5rem, 2.2vh, 1.6rem);
   max-width: 600px;
   width: 90%;
+  max-height: 100%;
+  overflow-y: auto;
   position: relative;
 }
+.summer-intro-content .title-group { margin-bottom: 0; }
 
 /* Firefly keeps a white card but pops with a yellow offset shadow */
 .summer-intro-screen.firefly .summer-intro-content {
@@ -32,14 +44,14 @@
 
 .summer-intro-back-btn {
   position: absolute;
-  top: 1.2rem;
-  left: 1.2rem;
+  top: clamp(0.6rem, 2vh, 1.2rem);
+  left: clamp(0.6rem, 2vh, 1.2rem);
   display: flex;
   align-items: center;
   gap: 0.4rem;
   color: var(--ink);
-  font-size: 0.95rem;
-  padding: 0.5rem 1rem;
+  font-size: clamp(0.8rem, 2vh, 0.95rem);
+  padding: clamp(0.3rem, 1vh, 0.5rem) 1rem;
   border-radius: 50px;
   background: #fff;
   border: 3px solid var(--ink);
@@ -57,10 +69,10 @@
 }
 
 .summer-intro-title {
-  font-size: 3.4rem;
+  font-size: clamp(1.6rem, min(7vh, 9vw), 3.4rem);
   font-family: 'Black Han Sans', 'Jua', sans-serif;
   font-weight: 400;
-  margin-bottom: 0.5rem;
+  margin-bottom: clamp(0.2rem, 1vh, 0.5rem);
   line-height: 1.05;
 }
 .summer-intro-title.ocean { color: var(--blue-dark); text-shadow: 3px 3px 0 var(--ink); }
@@ -69,7 +81,7 @@
 .summer-intro-title.waterballoon { color: #4266E0; text-shadow: 3px 3px 0 var(--ink); }
 
 .summer-intro-subtitle {
-  font-size: 1.4rem;
+  font-size: clamp(0.85rem, min(2.8vh, 4vw), 1.4rem);
   font-weight: 400;
   line-height: 1.4;
   color: var(--text-main);
@@ -78,7 +90,7 @@
 .summer-intro-gestures {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: clamp(0.3rem, 1.1vh, 0.6rem);
   text-align: left;
   width: 100%;
 }
@@ -87,12 +99,12 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  padding: 0.65rem 1rem;
+  padding: clamp(0.3rem, 1.1vh, 0.65rem) clamp(0.6rem, 2vw, 1rem);
   border: 2.5px solid var(--ink);
   border-radius: 12px;
   background: #FFF3D6;
   box-shadow: var(--shadow-sm);
-  font-size: 1rem;
+  font-size: clamp(0.75rem, min(2.1vh, 3.4vw), 1rem);
   color: var(--text-main);
 }
 
@@ -102,12 +114,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.45rem 1.1rem;
+  padding: clamp(0.25rem, 0.9vh, 0.45rem) 1.1rem;
   border: 2px solid var(--ink);
   border-radius: 50px;
   background: #FFF3D6;
   box-shadow: var(--shadow-sm);
-  font-size: 0.95rem;
+  font-size: clamp(0.7rem, min(1.9vh, 3vw), 0.95rem);
   font-weight: 700;
   color: var(--text-main);
   white-space: nowrap;
@@ -120,8 +132,10 @@
 }
 
 .summer-start-btn {
-  padding: 1.2rem 3rem;
-  font-size: 1.4rem;
+  flex-shrink: 0;
+  min-height: 48px;
+  padding: clamp(0.5rem, 2vh, 1.2rem) clamp(1.5rem, 4vw, 3rem);
+  font-size: clamp(1rem, 2.8vh, 1.4rem);
   animation: stickerBob 2.4s infinite ease-in-out;
 }
 .summer-start-btn:hover {
@@ -177,19 +191,14 @@
 }
 
 @media (max-width: 600px) {
-  .summer-intro-title {
-    font-size: 2.4rem;
-  }
-  .summer-intro-subtitle {
-    font-size: 1.1rem;
+  .screen-layout.summer-intro-screen {
+    padding: clamp(0.5rem, 2vh, 1rem) 0.6rem calc(2.2rem + 1vh) !important;
   }
   .summer-intro-content {
-    padding: 4rem 1.2rem 2rem;
-    gap: 1.3rem;
-  }
-  .summer-start-btn {
-    padding: 1rem 2rem;
-    font-size: 1.2rem;
     width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
+  .summer-intro-notice { white-space: normal; }
+  .summer-start-btn { width: 100%; }
 }

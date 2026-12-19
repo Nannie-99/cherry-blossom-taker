@@ -1,25 +1,34 @@
+/* 여름·가을·겨울 테마 선택 공통. 창이 작아지면 제목·카드가 함께 줄어들어 푸터에 가리지 않게
+   높이를 화면에 맞추고 크기는 vh·vw 비율(최대값은 원래 크기)로 잡는다. */
 .summer-theme-screen {
   background-color: #CFEEFF;
   background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
   background-size: 24px 24px;
+}
+.screen-layout.summer-theme-screen {
   position: relative;
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: clamp(0.5rem, 2.5vh, 2rem) 1rem calc(2.4rem + 1.5vh);
 }
 
 .summer-theme-content {
-  padding: 3rem 2rem;
+  padding: 0;
   text-align: center;
   z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2rem;
-  max-width: 700px;
+  gap: clamp(0.5rem, 3vh, 2rem);
+  max-width: min(700px, 110vh);
   width: 90%;
+  max-height: 100%;
 }
 
 .summer-theme-title {
-  font-size: 3.4rem;
+  font-size: clamp(1.5rem, min(7.5vh, 10vw), 3.4rem);
+  line-height: 1.1;
   font-family: 'Black Han Sans', 'Jua', sans-serif;
   color: var(--ink);
   font-weight: 400;
@@ -27,31 +36,33 @@
 }
 
 .summer-theme-subtitle {
-  font-size: 1.3rem;
+  font-size: clamp(0.8rem, min(2.8vh, 4vw), 1.3rem);
   color: var(--ink);
   font-weight: 400;
   background: #fff;
   border: 3px solid var(--ink);
   border-radius: 50px;
-  padding: 0.5rem 1.4rem;
+  padding: clamp(0.2rem, 1vh, 0.5rem) clamp(0.8rem, 2.5vw, 1.4rem);
   box-shadow: var(--shadow-sm);
   display: inline-block;
+  margin-top: clamp(0.2rem, 1vh, 0.5rem);
 }
 
 .summer-theme-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1.4rem;
+  gap: clamp(0.5rem, 2.6vh, 1.4rem);
   width: 100%;
 }
 
 .summer-theme-card {
   border-radius: var(--radius);
-  padding: 2rem 1.2rem;
+  padding: clamp(0.5rem, 3.6vh, 2rem) clamp(0.5rem, 1.6vw, 1.2rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.7rem;
+  justify-content: center;
+  gap: clamp(0.2rem, 1.2vh, 0.7rem);
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   border: var(--border-w) solid var(--ink);
@@ -78,20 +89,21 @@
 .summer-theme-card.waterballoon { background: #6E8BFF; }
 
 .summer-theme-emoji {
-  font-size: 3rem;
+  font-size: clamp(1.3rem, min(6.5vh, 8vw), 3rem);
   line-height: 1;
   filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.25));
 }
 
 .summer-theme-name {
-  font-size: 1.5rem;
+  font-size: clamp(0.95rem, min(3.6vh, 5vw), 1.5rem);
+  line-height: 1.2;
   font-weight: 400;
   color: #fff;
   text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
 }
 
 .summer-theme-desc {
-  font-size: 0.9rem;
+  font-size: clamp(0.68rem, min(2.1vh, 2.8vw), 0.9rem);
   color: #fff;
   line-height: 1.3;
   opacity: 0.95;
@@ -100,13 +112,13 @@
 .summer-theme-card.firefly .summer-theme-name { color: var(--yellow); }
 
 .summer-back-btn {
-  margin-top: 0.5rem;
-  font-size: 1.1rem;
+  min-height: 44px;
+  font-size: clamp(0.85rem, 2.2vh, 1.1rem);
   color: var(--ink);
   background: #fff;
   border: 3px solid var(--ink);
   border-radius: 50px;
-  padding: 0.6rem 1.4rem;
+  padding: clamp(0.3rem, 1vh, 0.6rem) 1.4rem;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
@@ -121,26 +133,17 @@
 }
 
 @media (max-width: 600px) {
-  .summer-theme-title {
-    font-size: 2.4rem;
+  .screen-layout.summer-theme-screen {
+    padding: clamp(0.5rem, 2vh, 1rem) 0.8rem calc(2.2rem + 1vh) !important;
   }
-  .summer-theme-subtitle {
-    font-size: 1rem;
-    padding: 0.4rem 1rem;
-  }
-  .summer-theme-grid {
-    gap: 0.8rem;
-  }
-  .summer-theme-card {
-    padding: 1.5rem 0.8rem;
-  }
-  .summer-theme-emoji {
-    font-size: 2.2rem;
-  }
-  .summer-theme-name {
-    font-size: 1.2rem;
-  }
-  .summer-theme-desc {
-    font-size: 0.8rem;
-  }
+  .summer-theme-content { width: 100%; }
+}
+
+/* 가로로 넓고 세로로 낮은 화면: 카드 4개를 한 줄로 */
+@media (max-height: 500px) and (min-aspect-ratio: 3/2) {
+  .summer-theme-content { max-width: 960px; }
+  .summer-theme-grid { grid-template-columns: repeat(4, 1fr); }
+  .summer-theme-emoji { font-size: clamp(1.3rem, 9vh, 2.6rem); }
+  .summer-theme-name { font-size: clamp(0.9rem, 5.5vh, 1.4rem); }
+  .summer-theme-desc { font-size: clamp(0.68rem, 3.2vh, 0.88rem); }
 }

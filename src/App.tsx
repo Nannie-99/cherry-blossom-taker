@@ -5,23 +5,43 @@ import type { Season } from './components/SeasonSelect';
 import Intro from './components/Intro';
 import FrameSelection from './components/FrameSelection';
 import CameraCapture from './components/CameraCapture';
-import Result from './components/Result';
+import DecorateStudio from './components/DecorateStudio';
 import SummerThemeSelect from './components/SummerThemeSelect';
 import type { SummerTheme } from './components/SummerThemeSelect';
 import SummerIntro from './components/SummerIntro';
 import SummerFrameSelection from './components/SummerFrameSelection';
 import SummerCameraCapture from './components/SummerCameraCapture';
-import SummerResult from './components/SummerResult';
+import AutumnThemeSelect from './components/AutumnThemeSelect';
+import type { AutumnTheme } from './components/AutumnThemeSelect';
+import AutumnIntro from './components/AutumnIntro';
+import AutumnFrameSelection from './components/AutumnFrameSelection';
+import AutumnCameraCapture from './components/AutumnCameraCapture';
+import WinterThemeSelect from './components/WinterThemeSelect';
+import type { WinterTheme } from './components/WinterThemeSelect';
+import WinterIntro from './components/WinterIntro';
+import WinterFrameSelection from './components/WinterFrameSelection';
+import WinterCameraCapture from './components/WinterCameraCapture';
 import SiteModals, { ConfirmDialog } from './components/SiteModals';
 import type { SiteModalType } from './components/SiteModals';
 import { APP_VERSION } from './config/site';
 import { Analytics } from "@vercel/analytics/react";
+import './components/Result.css';
 import './App.css';
 
 export type ScreenState =
   | 'seasonSelect'
   | 'intro' | 'selection' | 'camera' | 'result'
-  | 'summerTheme' | 'summerIntro' | 'summerSelection' | 'summerCamera' | 'summerResult';
+  | 'summerTheme' | 'summerIntro' | 'summerSelection' | 'summerCamera' | 'summerResult'
+  | 'autumnTheme' | 'autumnIntro' | 'autumnSelection' | 'autumnCamera' | 'autumnResult'
+  | 'winterTheme' | 'winterIntro' | 'winterSelection' | 'winterCamera' | 'winterResult';
+
+const RESULT_SCREENS: ScreenState[] = ['result', 'summerResult', 'autumnResult', 'winterResult'];
+const RETAKE_SCREEN: Record<Season, ScreenState> = {
+  spring: 'camera',
+  summer: 'summerCamera',
+  autumn: 'autumnCamera',
+  winter: 'winterCamera',
+};
 
 export type FrameConfig = { type: 'A' | 'B'; cols: number; rows: number; totalShots: number };
 
@@ -30,8 +50,10 @@ function App() {
   const [selectedSeason, setSelectedSeason] = useState<Season | null>(null);
   const [selectedFrame, setSelectedFrame] = useState<FrameConfig | null>(null);
   const [capturedImages, setCapturedImages] = useState<string[]>([]);
-  const [finalImage, setFinalImage] = useState<string | null>(null);
+  const [, setFinalImage] = useState<string | null>(null);
   const [summerTheme, setSummerTheme] = useState<SummerTheme | null>(null);
+  const [autumnTheme, setAutumnTheme] = useState<AutumnTheme | null>(null);
+  const [winterTheme, setWinterTheme] = useState<WinterTheme | null>(null);
 
   // 전역 헤더/푸터 모달 & 홈 이동 확인창 상태
   const [activeModal, setActiveModal] = useState<SiteModalType | null>(null);
@@ -44,7 +66,7 @@ function App() {
   const feedbackBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (screen !== 'result' && screen !== 'summerResult') return;
+    if (!RESULT_SCREENS.includes(screen)) return;
 
     // 말풍선 본체는 화면 안으로 위치를 제한하고, 화살표만 버튼을 가리키게 계산
     const compute = () => {
@@ -72,7 +94,7 @@ function App() {
   }, [screen]);
 
   // 촬영 결과가 사라질 수 있는 화면 (홈 이동 시 확인창을 띄운다)
-  const inProgressScreens: ScreenState[] = ['camera', 'summerCamera', 'result', 'summerResult'];
+  const inProgressScreens: ScreenState[] = ['camera', 'summerCamera', 'autumnCamera', 'winterCamera', ...RESULT_SCREENS];
 
   const goHome = () => {
     setPendingHome(false);
@@ -94,18 +116,37 @@ function App() {
     firefly: '별빛',
     waterballoon: '물풍선 대전',
   };
+  const autumnLabels: Record<AutumnTheme, string> = {
+    maple: '단풍',
+    moon: '보름달',
+    sports: '운동회',
+    magic: '마법',
+  };
+  const winterLabels: Record<WinterTheme, string> = {
+    snowflake: '눈송이',
+    snowman: '눈사람',
+    fishbread: '붕어빵',
+    christmas: '성탄절',
+  };
   const screenLabel =
     selectedSeason === 'summer'
       ? summerTheme
         ? `여름 · ${themeLabels[summerTheme]}`
         : '여름'
+      : selectedSeason === 'autumn'
+      ? autumnTheme
+        ? `가을 · ${autumnLabels[autumnTheme]}`
+        : '가을'
+      : selectedSeason === 'winter'
+      ? winterTheme
+        ? `겨울 · ${winterLabels[winterTheme]}`
+        : '겨울'
       : selectedSeason === 'spring'
       ? '봄 · 벚꽃'
       : '메인 화면';
 
   // 전역 홈 버튼: 랜딩과, 자체 홈 버튼이 이미 있는 결과 화면에서는 숨긴다
-  const showGlobalHome =
-    screen !== 'seasonSelect' && screen !== 'result' && screen !== 'summerResult';
+  const showGlobalHome = screen !== 'seasonSelect' && !RESULT_SCREENS.includes(screen);
 
   const handleSeasonSelect = (season: Season) => {
     setSelectedSeason(season);
@@ -113,6 +154,10 @@ function App() {
       setScreen('intro');
     } else if (season === 'summer') {
       setScreen('summerTheme');
+    } else if (season === 'autumn') {
+      setScreen('autumnTheme');
+    } else if (season === 'winter') {
+      setScreen('winterTheme');
     }
   };
 
@@ -121,10 +166,24 @@ function App() {
     setScreen('summerIntro');
   };
 
+  const handleAutumnThemeSelect = (theme: AutumnTheme) => {
+    setAutumnTheme(theme);
+    setScreen('autumnIntro');
+  };
+
+  const handleWinterThemeSelect = (theme: WinterTheme) => {
+    setWinterTheme(theme);
+    setScreen('winterIntro');
+  };
+
   const handleFrameSelect = (frame: FrameConfig) => {
     setSelectedFrame(frame);
     if (selectedSeason === 'summer') {
       setScreen('summerCamera');
+    } else if (selectedSeason === 'autumn') {
+      setScreen('autumnCamera');
+    } else if (selectedSeason === 'winter') {
+      setScreen('winterCamera');
     } else {
       setScreen('camera');
     }
@@ -134,6 +193,10 @@ function App() {
     setCapturedImages(images);
     if (selectedSeason === 'summer') {
       setScreen('summerResult');
+    } else if (selectedSeason === 'autumn') {
+      setScreen('autumnResult');
+    } else if (selectedSeason === 'winter') {
+      setScreen('winterResult');
     } else {
       setScreen('result');
     }
@@ -160,17 +223,6 @@ function App() {
           onBack={() => setScreen('selection')}
         />
       )}
-      {screen === 'result' && selectedFrame && (
-        <Result
-          images={capturedImages}
-          frameConfig={selectedFrame}
-          onBack={() => setScreen('camera')}
-          onHome={requestHome}
-          finalImage={finalImage}
-          setFinalImage={setFinalImage}
-        />
-      )}
-
       {/* ── Summer Flow ── */}
       {screen === 'summerTheme' && (
         <SummerThemeSelect onSelect={handleSummerThemeSelect} onBack={() => setScreen('seasonSelect')} />
@@ -193,14 +245,64 @@ function App() {
           onBack={() => setScreen('summerSelection')}
         />
       )}
-      {screen === 'summerResult' && selectedFrame && summerTheme && (
-        <SummerResult
+      {/* ── Autumn Flow ── */}
+      {screen === 'autumnTheme' && (
+        <AutumnThemeSelect onSelect={handleAutumnThemeSelect} onBack={() => setScreen('seasonSelect')} />
+      )}
+      {screen === 'autumnIntro' && autumnTheme && (
+        <AutumnIntro
+          theme={autumnTheme}
+          onNext={() => setScreen('autumnSelection')}
+          onBack={() => setScreen('autumnTheme')}
+        />
+      )}
+      {screen === 'autumnSelection' && autumnTheme && (
+        <AutumnFrameSelection theme={autumnTheme} onSelect={handleFrameSelect} onBack={() => setScreen('autumnIntro')} />
+      )}
+      {screen === 'autumnCamera' && selectedFrame && autumnTheme && (
+        <AutumnCameraCapture
+          frameConfig={selectedFrame}
+          theme={autumnTheme}
+          onComplete={handleCaptureComplete}
+          onBack={() => setScreen('autumnSelection')}
+        />
+      )}
+      {/* ── Winter Flow ── */}
+      {screen === 'winterTheme' && (
+        <WinterThemeSelect onSelect={handleWinterThemeSelect} onBack={() => setScreen('seasonSelect')} />
+      )}
+      {screen === 'winterIntro' && winterTheme && (
+        <WinterIntro
+          theme={winterTheme}
+          onNext={() => setScreen('winterSelection')}
+          onBack={() => setScreen('winterTheme')}
+        />
+      )}
+      {screen === 'winterSelection' && winterTheme && (
+        <WinterFrameSelection theme={winterTheme} onSelect={handleFrameSelect} onBack={() => setScreen('winterIntro')} />
+      )}
+      {screen === 'winterCamera' && selectedFrame && winterTheme && (
+        <WinterCameraCapture
+          frameConfig={selectedFrame}
+          theme={winterTheme}
+          onComplete={handleCaptureComplete}
+          onBack={() => setScreen('winterSelection')}
+        />
+      )}
+      {/* ── 사진 꾸미기 (네 계절 공통) ── */}
+      {RESULT_SCREENS.includes(screen) && selectedFrame && selectedSeason && (
+        <DecorateStudio
           images={capturedImages}
           frameConfig={selectedFrame}
-          theme={summerTheme}
-          onBack={() => setScreen('summerCamera')}
+          season={selectedSeason}
+          theme={
+            selectedSeason === 'summer' ? summerTheme
+              : selectedSeason === 'autumn' ? autumnTheme
+              : selectedSeason === 'winter' ? winterTheme
+              : null
+          }
+          onRetake={() => setScreen(RETAKE_SCREEN[selectedSeason])}
           onHome={requestHome}
-          finalImage={finalImage}
           setFinalImage={setFinalImage}
         />
       )}
@@ -234,7 +336,7 @@ function App() {
       </footer>
 
       {/* ── 결과 화면: 리뷰 유도 말풍선 (5초 후 페이드아웃) ── */}
-      {reviewNudge && (screen === 'result' || screen === 'summerResult') && (
+      {reviewNudge && RESULT_SCREENS.includes(screen) && (
         <div
           className="review-nudge"
           style={{ left: reviewNudge.center, bottom: reviewNudge.bottom, width: reviewNudge.width }}

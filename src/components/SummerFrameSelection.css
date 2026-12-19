@@ -1,11 +1,18 @@
-/* ── Summer Frame Selection ────────────────────── */
+/* ── Summer Frame Selection (가을·겨울도 같이 씀) ────────────────────── */
 .summer-selection-screen {
-  gap: 2.5rem;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem 1rem;
   background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
   background-size: 24px 24px;
+}
+
+/* 창 크기에 맞춰 제목·카드·버튼이 함께 줄어들어 푸터에 가리지 않게 */
+.screen-layout.summer-selection-screen {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  gap: clamp(0.6rem, 3.5vh, 2.5rem);
+  justify-content: center;
+  align-items: center;
+  padding: clamp(0.5rem, 2.5vh, 2rem) 1rem calc(2.4rem + 1.5vh);
 }
 
 /* Theme backgrounds */
@@ -19,7 +26,7 @@
 
 /* Title */
 .summer-selection-title {
-  font-size: 2.4rem;
+  font-size: clamp(1.3rem, min(5.2vh, 7vw), 2.4rem);
   font-family: 'Black Han Sans', 'Jua', sans-serif;
   font-weight: 400;
   text-align: center;
@@ -35,22 +42,24 @@
 .summer-frame-options {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  gap: clamp(0.6rem, 3vh, 2rem);
   width: 100%;
-  max-width: 800px;
+  max-width: min(800px, 120vh);
   justify-content: center;
+  padding: 0 0.5rem;
 }
 
 .summer-frame-card {
   width: 100%;
-  padding: 2.5rem 1.5rem;
+  min-width: 0;
+  padding: clamp(0.6rem, 3.5vh, 2.5rem) clamp(0.5rem, 2vw, 1.5rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.12s ease;
   text-align: center;
-  gap: 0.8rem;
+  gap: clamp(0.2rem, 1vh, 0.8rem);
   border-radius: var(--radius);
   background: #fff;
   border: var(--border-w) solid var(--ink);
@@ -78,30 +87,35 @@
 }
 
 .summer-frame-card h3 {
-  font-size: 1.8rem;
+  font-size: clamp(1rem, min(3.6vh, 4.5vw), 1.8rem);
   font-family: 'Black Han Sans', 'Jua', sans-serif;
   font-weight: 400;
   color: var(--ink);
-  margin-bottom: 0.5rem;
+  margin: 0;
 }
 
 .summer-frame-card p {
   color: var(--text-muted);
-  font-size: 1.05rem;
-  line-height: 1.4;
+  font-size: clamp(0.7rem, min(2.1vh, 2.8vw), 1.05rem);
+  line-height: 1.35;
 }
 
 /* Icon */
 .summer-frame-icon {
-  width: 84px;
-  height: 84px;
+  width: clamp(40px, 9vh, 84px);
+  height: clamp(40px, 9vh, 84px);
   border-radius: 50%;
   border: 3px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.5rem;
+  margin-bottom: clamp(0.1rem, 0.6vh, 0.5rem);
   box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+.summer-frame-icon svg {
+  width: 55%;
+  height: 55%;
 }
 .summer-frame-icon.ocean { background: var(--blue); color: #fff; }
 .summer-frame-icon.watermelon { background: var(--red); color: #fff; }
@@ -110,23 +124,23 @@
 
 /* Preview */
 .summer-frame-preview {
-  margin-top: 1.2rem;
-  padding: 6px;
+  margin-top: clamp(0.2rem, 1.5vh, 1.2rem);
+  padding: clamp(3px, 0.6vh, 6px);
   border: 3px solid var(--ink);
   border-radius: 10px;
   display: grid;
-  gap: 4px;
+  gap: clamp(2px, 0.4vh, 4px);
   box-shadow: var(--shadow-sm);
+  height: clamp(54px, 14vh, 124px);
+  flex-shrink: 0;
 }
 .summer-frame-preview.frame-a {
   grid-template-columns: 1fr;
-  width: 42px;
-  height: 124px;
+  aspect-ratio: 42 / 124;
 }
 .summer-frame-preview.frame-b {
   grid-template-columns: 1fr 1fr;
-  width: 84px;
-  height: 124px;
+  aspect-ratio: 84 / 124;
 }
 .summer-frame-preview.ocean { background: var(--blue); }
 .summer-frame-preview.watermelon { background: var(--red); }
@@ -145,13 +159,13 @@
 
 /* Back button (sticker) */
 .summer-back-link {
-  margin-top: 1rem;
-  font-size: 1.1rem;
+  min-height: 44px;
+  font-size: clamp(0.9rem, 2.2vh, 1.1rem);
   background: #fff;
   color: var(--ink);
   border: 3px solid var(--ink);
   border-radius: 50px;
-  padding: 0.6rem 1.4rem;
+  padding: clamp(0.3rem, 1vh, 0.6rem) 1.4rem;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
   transition: transform 0.08s ease, box-shadow 0.08s ease;
@@ -165,47 +179,14 @@
   box-shadow: 2px 2px 0 var(--ink);
 }
 
-@media (max-width: 700px) {
-  .summer-selection-screen {
-    gap: 1.5rem;
-    padding: 1rem;
-    justify-content: flex-start;
-    overflow-y: auto;
-  }
-  .summer-selection-title {
-    font-size: 1.6rem;
-    margin-bottom: 0.5rem;
-  }
-  .summer-frame-options {
-    gap: 0.8rem;
-    padding: 0 0.5rem;
-  }
-  .summer-frame-card {
-    padding: 1.2rem 0.6rem;
-    gap: 0.3rem;
-  }
-  .summer-frame-card h3 {
-    font-size: 1.15rem;
-    margin: 0;
+@media (max-width: 600px) {
+  .screen-layout.summer-selection-screen {
+    padding: clamp(0.5rem, 2vh, 1rem) 0.6rem calc(2.2rem + 1vh) !important;
   }
   .summer-frame-card p {
-    font-size: 0.75rem;
-    line-height: 1.2;
-  }
-  .summer-frame-icon {
-    width: 48px;
-    height: 48px;
-  }
-  .summer-frame-icon svg {
-    width: 26px !important;
-    height: 26px !important;
-  }
-  .summer-frame-preview {
-    margin-top: 0.3rem;
-    transform: scale(0.6);
-  }
-  .summer-back-link {
-    margin-top: 0.5rem;
-    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }

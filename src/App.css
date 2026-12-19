@@ -1,6 +1,7 @@
 .app-container {
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -165,17 +166,17 @@
 }
 
 @media (max-width: 600px) {
+  /* 휴대폰에서도 한 줄: 글자·간격을 화면 폭에 맞춰 줄이고 줄바꿈하지 않음 */
   .global-footer {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.15rem;
-    padding: 0.35rem 1rem;
-    font-size: 0.72rem;
-    text-align: center;
+    flex-direction: row;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    font-size: clamp(0.58rem, 2.7vw, 0.75rem);
+    white-space: nowrap;
   }
   .footer-links {
-    justify-content: center;
-    gap: 0.4rem;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
   }
   .global-help-btn {
     top: 0.7rem;

@@ -1,0 +1,206 @@
+/* ── 겨울 테마 색상: snowflake(눈송이) · snowman(눈사람) · fishbread(붕어빵) · christmas(성탄절) ──
+   여름 화면의 레이아웃 클래스(summer-*)를 그대로 쓰고, 테마별 색만 여기서 덧입힌다. */
+
+/* ── 테마 선택 ── */
+.winter-theme-screen {
+  background-color: #E4F1FF;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 2px, transparent 2px);
+}
+.summer-theme-card.snowflake { background: #4DA3FF; }
+.summer-theme-card.snowman { background: #FFFFFF; }
+.summer-theme-card.fishbread { background: #E8923A; }
+.summer-theme-card.christmas { background: #D7263D; }
+.summer-theme-card.snowman .summer-theme-name,
+.summer-theme-card.snowman .summer-theme-desc { color: var(--ink); text-shadow: none; }
+
+/* ── 소개 화면 ── */
+.summer-intro-screen.snowflake { background-color: #DDEEFF; }
+.summer-intro-screen.snowman { background-color: #EEF6FF; }
+.summer-intro-screen.fishbread { background-color: #FFEBD2; }
+.summer-intro-screen.christmas {
+  background-color: #1E5631;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px);
+}
+.summer-intro-screen.christmas .summer-intro-content { box-shadow: 7px 7px 0 #D7263D; }
+
+.summer-intro-title.snowflake { color: #4DA3FF; text-shadow: 3px 3px 0 var(--ink); }
+.summer-intro-title.snowman { color: #FFFFFF; text-shadow: 3px 3px 0 var(--ink); -webkit-text-stroke: 1.5px var(--ink); }
+.summer-intro-title.fishbread { color: #E8923A; text-shadow: 3px 3px 0 var(--ink); }
+.summer-intro-title.christmas { color: #D7263D; text-shadow: 3px 3px 0 #1E5631; }
+
+.summer-intro-notice.snowflake,
+.summer-intro-notice.snowman,
+.summer-intro-notice.fishbread,
+.summer-intro-notice.christmas { white-space: normal; }
+.summer-intro-content .summer-intro-notice + .summer-intro-notice { margin-top: -0.4rem; }
+
+.summer-start-btn.snowflake { background: #4DA3FF; }
+.summer-start-btn.snowman { background: #8CC8FF; color: var(--ink); text-shadow: none; }
+.summer-start-btn.fishbread { background: #E8923A; }
+.summer-start-btn.christmas { background: #D7263D; }
+
+/* ── 프레임 선택 ── */
+.summer-selection-screen.snowflake { background-color: #DDEEFF; }
+.summer-selection-screen.snowman { background-color: #EEF6FF; }
+.summer-selection-screen.fishbread { background-color: #FFEBD2; }
+.summer-selection-screen.christmas {
+  background-color: #1E5631;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px);
+}
+
+.summer-selection-title.snowflake { color: #4DA3FF; text-shadow: 3px 3px 0 var(--ink); }
+.summer-selection-title.snowman { color: #FFFFFF; text-shadow: 3px 3px 0 var(--ink); -webkit-text-stroke: 1.5px var(--ink); }
+.summer-selection-title.fishbread { color: #E8923A; text-shadow: 3px 3px 0 var(--ink); }
+.summer-selection-title.christmas { color: #FFFFFF; text-shadow: 3px 3px 0 #D7263D; }
+.summer-frame-card.christmas { box-shadow: 6px 6px 0 #D7263D; }
+.summer-frame-card.christmas:hover { box-shadow: 8px 8px 0 #D7263D; }
+
+.summer-frame-icon.snowflake { background: #4DA3FF; color: #fff; }
+.summer-frame-icon.snowman { background: #8CC8FF; color: var(--ink); }
+.summer-frame-icon.fishbread { background: #E8923A; color: #fff; }
+.summer-frame-icon.christmas { background: #D7263D; color: #fff; }
+
+.summer-frame-preview.snowflake { background: #4DA3FF; }
+.summer-frame-preview.snowman { background: #8CC8FF; }
+.summer-frame-preview.fishbread { background: #E8923A; }
+.summer-frame-preview.christmas { background: #1E5631; }
+.summer-frame-preview.christmas .cut { background: rgba(255, 255, 255, 0.7); }
+
+/* ── 촬영 화면 ── */
+.cam-screen.winter-cam { gap: 0.8rem; }
+.winter-cam .gesture-guide {
+  flex-wrap: nowrap;
+  max-width: 98%;
+}
+.winter-cam .gesture-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+/* 눈 버튼 줄이 들어갈 자리를 위해 화면을 조금 줄임 */
+.winter-cam.cam-a .stage-wrapper { max-height: 64vh; }
+.winter-cam.cam-b .stage-wrapper { max-height: 60vh; }
+
+.winter-cam-snowflake { background: #0E2440 !important; }
+.winter-cam-snowman { background: #16314F !important; }
+.winter-cam-fishbread { background: #3A1E0A !important; }
+.winter-cam-christmas { background: #0F2E1A !important; }
+
+.winter-cam-snowflake .shot-counter { background: #4DA3FF; }
+.winter-cam-snowman .shot-counter { background: #8CC8FF; color: var(--ink); }
+.winter-cam-fishbread .shot-counter { background: #E8923A; }
+.winter-cam-christmas .shot-counter { background: #D7263D; }
+
+.winter-cam-snowflake .stage-wrapper { box-shadow: 8px 8px 0 #4DA3FF; }
+.winter-cam-snowman .stage-wrapper { box-shadow: 8px 8px 0 #8CC8FF; }
+.winter-cam-fishbread .stage-wrapper { box-shadow: 8px 8px 0 #E8923A; }
+.winter-cam-christmas .stage-wrapper { box-shadow: 8px 8px 0 #D7263D; }
+
+.winter-cam-snowflake .shoot-btn:not(.disabled) { background: #4DA3FF; }
+.winter-cam-snowman .shoot-btn:not(.disabled) { background: #8CC8FF; color: var(--ink); text-shadow: none; }
+.winter-cam-fishbread .shoot-btn:not(.disabled) { background: #E8923A; }
+.winter-cam-christmas .shoot-btn:not(.disabled) { background: #D7263D; }
+
+/* 눈 내리기 버튼: 전자칠판에서 누르기 쉽게 크게, 선택된 것은 눈에 띄게 */
+.snow-bar {
+  display: flex;
+  gap: 0.7rem;
+  position: relative;
+  z-index: 60;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.snow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 7.5rem;
+  min-height: 3.4rem;
+  padding: 0.5rem 1.2rem;
+  font-family: inherit;
+  font-size: 1.25rem;
+  color: var(--ink);
+  background: #FFFFFF;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: transform 0.12s ease, background 0.12s ease, opacity 0.12s ease;
+  justify-content: center;
+  touch-action: manipulation;
+}
+.snow-btn:hover { opacity: 1; }
+.snow-btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.snow-btn-icon { font-size: 1.4rem; line-height: 1; }
+.snow-btn.active {
+  opacity: 1;
+  background: #8CD3FF;
+  border-width: 4px;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px #FFFFFF, 4px 4px 0 4px var(--ink);
+}
+.snow-btn.active::after {
+  content: '✔';
+  margin-left: 0.2rem;
+  font-size: 1.1rem;
+}
+
+/* 휴대폰: 눈 버튼 4개를 한 줄에 꽉 차게(아이콘 위, 글자 아래) → 버튼 줄이 두 줄로 늘어나
+   촬영 화면을 위로 밀어 올리지 않게 */
+@media (max-width: 600px) {
+  .cam-screen.winter-cam { gap: 0.6rem; }
+  .winter-cam.cam-a .stage-wrapper { max-height: 52dvh; max-width: 100%; }
+  .winter-cam.cam-b .stage-wrapper { max-height: 48dvh; max-width: 100%; }
+  .snow-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.35rem;
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .snow-btn {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.25rem 0.15rem;
+    flex-direction: column;
+    gap: 0.1rem;
+    font-size: clamp(0.68rem, 3.2vw, 0.95rem);
+    line-height: 1.15;
+    border-width: 2.5px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 0 var(--ink);
+    white-space: nowrap;
+  }
+  .snow-btn-icon { font-size: clamp(0.95rem, 4.4vw, 1.2rem); }
+  .snow-btn.active {
+    transform: none;
+    border-width: 3px;
+    box-shadow: 0 0 0 2px #FFFFFF, 2px 2px 0 2px var(--ink);
+  }
+  .snow-btn.active::after { display: none; }
+}
+
+/* ── 결과 화면 ── */
+.winter-result-snowflake,
+.winter-result-snowman,
+.winter-result-fishbread {
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+.winter-result-snowflake { background-color: #DDEEFF !important; }
+.winter-result-snowman { background-color: #EEF6FF !important; }
+.winter-result-fishbread { background-color: #FFEBD2 !important; }
+.winter-result-christmas {
+  background-color: #1E5631 !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.winter-result-snowflake .result-title { color: #4DA3FF !important; text-shadow: 3px 3px 0 var(--ink); }
+.winter-result-snowman .result-title { color: #FFFFFF !important; text-shadow: 3px 3px 0 var(--ink); -webkit-text-stroke: 1.5px var(--ink); }
+.winter-result-fishbread .result-title { color: #E8923A !important; text-shadow: 3px 3px 0 var(--ink); }
+.winter-result-christmas .result-title { color: #FFFFFF !important; text-shadow: 3px 3px 0 #D7263D; }
+
+.winter-result-christmas .preview-wrap { box-shadow: 8px 8px 0 #D7263D; }
+.winter-result-christmas .home-btn { box-shadow: 3px 3px 0 #D7263D; }
+.winter-result-christmas .home-btn:hover { box-shadow: 5px 5px 0 #D7263D; }

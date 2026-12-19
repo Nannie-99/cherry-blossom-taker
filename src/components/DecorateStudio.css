@@ -1,0 +1,399 @@
+/* ── 사진 꾸미기 화면 ───────────────────────────────────────────────────────
+   스크롤 없이 한 화면(100dvh)에 모두 보이게. 아래쪽 전역 푸터 높이만큼 비워 둔다.
+   가로 화면: 왼쪽 미리보기 | 오른쪽 꾸미기
+   세로 휴대폰·낮은 가로 화면: 꾸미기 영역을 '사진 효과 · 프레임 · 문구' 탭으로 */
+
+.deco-screen {
+  --foot: 2.2rem;
+  --gap: clamp(6px, 1.4vmin, 18px);
+  --btn: clamp(44px, 6.2vmin, 60px);
+  --fs: clamp(0.9rem, 1.9vmin, 1.15rem);
+
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 40vw, 560px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--gap);
+  padding: var(--gap) var(--gap) calc(var(--foot) + var(--gap));
+  overflow: hidden;
+  background-color: #FFE0EC;
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+.deco-summer { background-color: #DDF1FF; }
+.deco-autumn { background-color: #FFE3CC; }
+.deco-winter { background-color: #E4F1FF; }
+
+/* ── 미리보기 ── */
+.deco-preview {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deco-canvas {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 var(--ink);
+  background: #fff;
+}
+.deco-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs);
+  color: var(--ink);
+}
+
+/* ── 꾸미기 영역 ── */
+.deco-panel {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: var(--gap);
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: clamp(14px, 2vmin, 22px);
+  box-shadow: 6px 6px 0 var(--ink);
+  overflow: hidden;
+}
+
+.deco-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.deco-title {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Black Han Sans', 'Jua', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 2.8vmin, 1.6rem);
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.deco-icon-btn,
+.deco-retake-btn,
+.deco-arrow,
+.deco-chip,
+.deco-tab,
+.deco-random-btn {
+  min-height: 44px;
+  border: 2.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  font-size: var(--fs);
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+.deco-icon-btn:active,
+.deco-retake-btn:active,
+.deco-arrow:active:not(:disabled),
+.deco-chip:active,
+.deco-tab:active,
+.deco-random-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+.deco-icon-btn {
+  width: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deco-retake-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.8rem;
+  border-radius: 50px;
+  white-space: nowrap;
+}
+
+.deco-tabs { display: none; }
+
+/* 가로 화면: 남는 세로 공간을 세 영역 사이에 고르게 나눠 아래쪽 흰 여백이 몰리지 않게 */
+.deco-sections {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: clamp(12px, 3vh, 36px);
+}
+.deco-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.9vmin, 10px);
+}
+.deco-label {
+  font-size: clamp(0.95rem, 2.1vmin, 1.25rem);
+  font-weight: 400;
+  color: var(--ink);
+}
+.deco-row-label {
+  font-size: clamp(0.78rem, 1.6vmin, 0.95rem);
+  color: var(--text-muted);
+}
+
+/* 사진 효과 · 규격 버튼 */
+.deco-effects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(4px, 1vmin, 10px);
+}
+.deco-chip {
+  min-height: var(--btn);
+  padding: 0 0.6rem;
+  border-radius: 14px;
+  white-space: nowrap;
+}
+.deco-chip.active {
+  background: var(--yellow);
+  border-width: 3px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+/* 프레임 줄: 화살표 + 5칸 */
+.deco-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 0.8vmin, 8px);
+}
+.deco-arrow {
+  width: 44px;
+  flex: 0 0 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.deco-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.deco-swatches {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(4px, 0.9vmin, 10px);
+}
+.deco-swatch {
+  position: relative;
+  height: clamp(44px, 7.5vmin, 76px);
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+  transition: transform 0.1s ease;
+}
+.deco-swatch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.deco-swatch.active {
+  border-width: 3px;
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+  transform: translateY(-2px);
+}
+.deco-swatch.active::after {
+  content: '✔';
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff;
+}
+.deco-swatch.loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  animation: pulse 0.8s infinite alternate ease-in-out;
+}
+
+/* 문구 */
+.deco-message-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+.deco-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.deco-input {
+  width: 100%;
+  height: 100%;
+  min-height: var(--btn);
+  padding: 0 3.6rem 0 0.8rem;
+  font-family: inherit;
+  font-size: var(--fs);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  outline: none;
+  background: #FFFCF3;
+}
+.deco-input:focus { border-color: var(--pink); }
+.deco-count {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.deco-count.over { color: var(--orange); }
+.deco-random-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0 0.9rem;
+  border-radius: 14px;
+  background: #E8F7FF;
+  white-space: nowrap;
+}
+
+/* 결정 */
+.deco-decide-btn {
+  min-height: clamp(52px, 9vmin, 84px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: 'Black Han Sans', 'Jua', sans-serif;
+  font-size: clamp(1.25rem, 3.4vmin, 2rem);
+  color: #fff;
+  background: var(--pink);
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+  text-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.2);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.deco-decide-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.deco-decide-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ── 최종본 ── */
+.deco-final-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gap);
+  background: rgba(26, 20, 16, 0.72);
+}
+.deco-final {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.8vmin, 18px);
+  max-width: 100%;
+  max-height: 100%;
+}
+.deco-final-title {
+  font-family: 'Black Han Sans', 'Jua', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 3.6vmin, 2.2rem);
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--ink);
+  text-align: center;
+}
+.deco-final-img {
+  display: block;
+  max-width: 94vw;
+  max-height: calc(100dvh - clamp(150px, 26dvh, 230px));
+  width: auto;
+  height: auto;
+  border: 3px solid #fff;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+.deco-final-actions {
+  display: flex;
+  gap: clamp(6px, 1.5vmin, 16px);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.deco-final-btn {
+  min-height: clamp(48px, 7vmin, 64px);
+  padding: 0 clamp(1rem, 2.6vmin, 2rem);
+  font-size: clamp(1rem, 2.3vmin, 1.3rem);
+}
+.deco-final-btn.print { background: var(--green); }
+
+/* ── 탭 모드: 세로 휴대폰·태블릿, 또는 세로 공간이 좁은 가로 화면 ── */
+@media (orientation: portrait) and (max-width: 900px), (max-height: 520px) {
+  .deco-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+  .deco-tab {
+    border-radius: 12px;
+    padding: 0 0.3rem;
+    white-space: nowrap;
+  }
+  .deco-tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .deco-section { display: none; }
+  .deco-section.is-active { display: flex; }
+}
+
+/* 세로 휴대폰: 위 미리보기, 아래 꾸미기 */
+@media (orientation: portrait) and (max-width: 900px) {
+  .deco-screen {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .deco-canvas { box-shadow: 4px 4px 0 var(--ink); }
+  .deco-panel { box-shadow: 4px 4px 0 var(--ink); }
+}
+
+/* 낮은 가로 화면(가로로 든 휴대폰): 헤더를 더 작게 */
+@media (max-height: 520px) and (orientation: landscape) {
+  .deco-screen { grid-template-columns: minmax(0, 1fr) minmax(300px, 52vw); }
+  .deco-title { font-size: 1rem; }
+  .deco-retake-btn { padding: 0 0.6rem; }
+}
+
+@media (max-width: 600px) {
+  .deco-screen { --foot: 2rem; }
+  .deco-retake-btn { font-size: 0.9rem; padding: 0 0.6rem; }
+}

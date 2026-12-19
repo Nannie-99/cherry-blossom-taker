@@ -1,0 +1,123 @@
+/* ── 가을 테마 색상: maple(단풍) · moon(보름달) · sports(운동회) · magic(마법) ──
+   여름 화면의 레이아웃 클래스(summer-*)를 그대로 쓰고, 테마별 색만 여기서 덧입힌다. */
+
+/* ── 테마 선택 ── */
+.autumn-theme-screen { background-color: #FFE3CC; }
+.summer-theme-card.maple { background: var(--orange); }
+.summer-theme-card.moon { background: #2E3172; }
+.summer-theme-card.sports { background: var(--green); }
+.summer-theme-card.magic { background: var(--purple); }
+.summer-theme-card.moon .summer-theme-name { color: var(--yellow); }
+
+/* ── 소개 화면 ── */
+.summer-intro-screen.maple { background-color: #FFE3CC; }
+.summer-intro-screen.moon {
+  background-color: #1E2350;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+}
+.summer-intro-screen.sports { background-color: #DFF5E5; }
+.summer-intro-screen.magic { background-color: #EDE3FF; }
+
+.summer-intro-screen.moon .summer-intro-content { box-shadow: 7px 7px 0 var(--yellow); }
+
+.summer-intro-title.maple { color: var(--orange); text-shadow: 3px 3px 0 var(--ink); }
+.summer-intro-title.moon { color: #2E3172; text-shadow: 3px 3px 0 var(--yellow); }
+.summer-intro-title.sports { color: var(--green); text-shadow: 3px 3px 0 var(--ink); }
+.summer-intro-title.magic { color: var(--purple); text-shadow: 3px 3px 0 var(--ink); }
+
+.summer-intro-notice.moon {
+  background: #2A2D66;
+  border-color: var(--yellow);
+  color: #FFE9A8;
+  box-shadow: 0 0 14px rgba(255, 215, 0, 0.25);
+  white-space: normal;
+}
+.summer-intro-notice.sports { white-space: normal; }
+
+.summer-start-btn.maple { background: var(--orange); }
+.summer-start-btn.moon { background: var(--yellow); color: var(--ink); text-shadow: none; }
+.summer-start-btn.sports { background: var(--green); }
+.summer-start-btn.magic { background: var(--purple); }
+
+/* ── 프레임 선택 ── */
+.summer-selection-screen.maple { background-color: #FFE3CC; }
+.summer-selection-screen.moon {
+  background-color: #1E2350;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+}
+.summer-selection-screen.sports { background-color: #DFF5E5; }
+.summer-selection-screen.magic { background-color: #EDE3FF; }
+
+.summer-selection-title.maple { color: var(--orange); text-shadow: 3px 3px 0 var(--ink); }
+.summer-selection-title.moon { color: var(--yellow); text-shadow: 3px 3px 0 var(--ink); }
+.summer-selection-title.sports { color: var(--green); text-shadow: 3px 3px 0 var(--ink); }
+.summer-selection-title.magic { color: var(--purple); text-shadow: 3px 3px 0 var(--ink); }
+
+.summer-frame-card.moon { box-shadow: 6px 6px 0 var(--yellow); }
+.summer-frame-card.moon:hover { box-shadow: 8px 8px 0 var(--yellow); }
+
+.summer-frame-icon.maple { background: var(--orange); color: #fff; }
+.summer-frame-icon.moon { background: #2E3172; color: var(--yellow); }
+.summer-frame-icon.sports { background: var(--green); color: #fff; }
+.summer-frame-icon.magic { background: var(--purple); color: #fff; }
+
+.summer-frame-preview.maple { background: var(--orange); }
+.summer-frame-preview.moon { background: #2E3172; }
+.summer-frame-preview.sports { background: var(--green); }
+.summer-frame-preview.magic { background: var(--purple); }
+.summer-frame-preview.moon .cut { background: rgba(255, 255, 255, 0.6); }
+
+/* ── 촬영 화면 ── */
+.cam-screen[class*='autumn-cam-'] .gesture-guide {
+  flex-wrap: nowrap;
+  max-width: 98%;
+}
+.cam-screen[class*='autumn-cam-'] .gesture-item {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.autumn-cam-maple { background: #3A1A08 !important; }
+.autumn-cam-moon { background: #0C0F2E !important; }
+.autumn-cam-sports { background: #0B2A16 !important; }
+.autumn-cam-magic { background: #1A0D33 !important; }
+
+.autumn-cam-maple .shot-counter { background: var(--orange); }
+.autumn-cam-moon .shot-counter { background: var(--yellow); color: var(--ink); }
+.autumn-cam-sports .shot-counter { background: var(--green); }
+.autumn-cam-magic .shot-counter { background: var(--purple); }
+
+.autumn-cam-maple .stage-wrapper { box-shadow: 8px 8px 0 var(--orange); }
+.autumn-cam-moon .stage-wrapper { box-shadow: 8px 8px 0 var(--yellow); }
+.autumn-cam-sports .stage-wrapper { box-shadow: 8px 8px 0 var(--green); }
+.autumn-cam-magic .stage-wrapper { box-shadow: 8px 8px 0 var(--purple); }
+
+.autumn-cam-maple .shoot-btn:not(.disabled) { background: var(--orange); }
+.autumn-cam-moon .shoot-btn:not(.disabled) { background: var(--yellow); color: var(--ink); text-shadow: none; }
+.autumn-cam-sports .shoot-btn:not(.disabled) { background: var(--green); }
+.autumn-cam-magic .shoot-btn:not(.disabled) { background: var(--purple); }
+
+/* ── 결과 화면 ── */
+.autumn-result-maple,
+.autumn-result-sports,
+.autumn-result-magic {
+  background-image: radial-gradient(rgba(26, 20, 16, 0.07) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+.autumn-result-maple { background-color: #FFE3CC !important; }
+.autumn-result-sports { background-color: #DFF5E5 !important; }
+.autumn-result-magic { background-color: #EDE3FF !important; }
+.autumn-result-moon {
+  background-color: #1E2350 !important;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.autumn-result-maple .result-title { color: var(--orange) !important; text-shadow: 3px 3px 0 var(--ink); }
+.autumn-result-moon .result-title { color: var(--yellow) !important; text-shadow: 3px 3px 0 var(--ink); }
+.autumn-result-sports .result-title { color: var(--green) !important; text-shadow: 3px 3px 0 var(--ink); }
+.autumn-result-magic .result-title { color: var(--purple) !important; text-shadow: 3px 3px 0 var(--ink); }
+
+.autumn-result-moon .preview-wrap { box-shadow: 8px 8px 0 var(--yellow); }
+.autumn-result-moon .home-btn { box-shadow: 3px 3px 0 var(--yellow); }
+.autumn-result-moon .home-btn:hover { box-shadow: 5px 5px 0 var(--yellow); }
