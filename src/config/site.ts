@@ -28,7 +28,7 @@ export const CREATOR = {
 };
 
 // 앱 버전 (푸터에 표시)
-export const APP_VERSION = 'v1.3';
+export const APP_VERSION = 'v1.3.1';
 
 // 겨울 시즌 랜딩(첫 화면) 꾸밈: 이 시각 전까지만 빨간 별 배경·눈 내림·겨울 버튼 반짝임이 보입니다.
 // 기간을 바꾸려면 날짜만 고치세요. (+09:00 = 한국 시간)

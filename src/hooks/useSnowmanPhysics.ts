@@ -1,8 +1,8 @@
 /**
  * useSnowmanPhysics – "⛄ 눈사람 네컷" (W02)
  *
- *  - 프레임: 테이크1 눈사람프레임3(하단 가운데) / 테이크2 눈사람프레임1(오른쪽 아래)
- *            테이크3 펭귄(왼쪽 아래) / 테이크4 눈마을(하단)
+ *  - 프레임: 테이크1 눈사람프레임3(하단 가운데) / 테이크2 눈사람프레임1(왼쪽 아래)
+ *            테이크3 펭귄(오른쪽 아래) / 테이크4 눈마을(하단)
  *  - 🙌 양손 펼침 → 눈사람으로 변신: 얼굴에 눈사람얼굴2~5(테이크마다 무작위) + 얼굴 둘레 하얀 눈빛(코드)
  *  - ✌️ V → 코 위치에 눈사람코만
  *  얼굴 에셋은 한 번에 하나만: 두 제스처가 겹치면 "가장 마지막에 시작한 제스처"가 이긴다.
@@ -184,8 +184,8 @@ export default function useSnowmanPhysics(
       if (im) {
         const [sm3, sm1, penguin, village] = im.frames;
         if (take === 1) drawAnchored(ctx, sm3, W, H, 'bottom', 0.5 * frameScale, 0.42);
-        else if (take === 2) drawAnchored(ctx, sm1, W, H, 'bottom-right', 0.32 * frameScale, 0.55);
-        else if (take === 3) drawAnchored(ctx, penguin, W, H, 'bottom-left', 0.3 * frameScale, 0.5);
+        else if (take === 2) drawAnchored(ctx, sm1, W, H, 'bottom-left', 0.32 * frameScale, 0.55);
+        else if (take === 3) drawAnchored(ctx, penguin, W, H, 'bottom-right', 0.3 * frameScale, 0.5);
         else if (take === 4) drawAnchored(ctx, village, W, H, 'bottom', 1, 0.42);
       }
 
